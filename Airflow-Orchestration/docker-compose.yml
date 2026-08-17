@@ -1,0 +1,114 @@
+version: "3.9"
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.9.2-python3.11
+  environment:
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow-postgres/airflow
+    - AIRFLOW__CORE__FERNET_KEY=46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLt0nq8+As=
+    - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=false
+    - AIRFLOW__CORE__LOAD_EXAMPLES=false
+    - DB_HOST=erp-postgres
+    - DB_NAME=erp_overlay
+    - DB_USER=erp_user
+    - DB_PASSWORD=erp_password
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./plugins:/opt/airflow/plugins
+    - ../:/opt/airflow/weeks
+  depends_on:
+    airflow-postgres:
+      condition: service_healthy
+  networks:
+    - erp_network
+
+networks:
+  erp_network:
+    driver: bridge
+    name: erp_overlay_network
+
+volumes:
+  postgres_erp_data:
+  postgres_airflow_data:
+
+services:
+  erp-postgres:
+    image: postgres:16-alpine
+    container_name: erp_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: erp_overlay
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_password
+    volumes:
+      - postgres_erp_data:/var/lib/postgresql/data
+      - ../Week-01_D365-Data-Extraction/schema.sql:/docker-entrypoint-initdb.d/01_raw_schema.sql
+      - ../Week-02_ETL-Pipeline-Clean-Transform/schema_processed.sql:/docker-entrypoint-initdb.d/02_processed_schema.sql
+      - ../Week-03_PostgreSQL-Warehouse-and-Analytics-Views/schema_warehouse.sql:/docker-entrypoint-initdb.d/03_warehouse_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_user -d erp_overlay"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - erp_network
+
+  airflow-postgres:
+    image: postgres:16-alpine
+    container_name: airflow_postgres
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+    volumes:
+      - postgres_airflow_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - erp_network
+
+  mock-d365:
+    build:
+      context: ../Week-01_D365-Data-Extraction
+      dockerfile: Dockerfile.extractor
+    container_name: d365_mock_api
+    ports: ["8001:8001"]
+    command: python -m dynamics_extractor.api.mock_server
+    volumes: ["../Week-01_D365-Data-Extraction/data:/app/data"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - erp_network
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: airflow_init
+    command: >
+      bash -c "airflow db init && airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@erp.local --password admin && echo 'Airflow initialized'"
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow_webserver
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow_scheduler
+    command: scheduler
+    restart: unless-stopped

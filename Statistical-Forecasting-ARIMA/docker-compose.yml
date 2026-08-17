@@ -1,0 +1,65 @@
+version: "3.9"
+networks:
+  erp_network:
+    driver: bridge
+    name: erp_overlay_network
+volumes:
+  postgres_data:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: erp_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: erp_overlay
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../Week-01_D365-Data-Extraction/schema.sql:/docker-entrypoint-initdb.d/01_raw_schema.sql
+      - ../Week-02_ETL-Pipeline-Clean-Transform/schema_processed.sql:/docker-entrypoint-initdb.d/02_processed_schema.sql
+      - ../Week-03_PostgreSQL-Warehouse-and-Analytics-Views/schema_warehouse.sql:/docker-entrypoint-initdb.d/03_warehouse_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_user -d erp_overlay"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - erp_network
+
+  mock-d365:
+    build:
+      context: ../Week-01_D365-Data-Extraction
+      dockerfile: Dockerfile.extractor
+    container_name: d365_mock_api
+    ports: ["8001:8001"]
+    command: python -m dynamics_extractor.api.mock_server
+    volumes: ["../Week-01_D365-Data-Extraction/data:/app/data"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - erp_network
+
+  forecaster:
+    build:
+      context: .
+      dockerfile: Dockerfile.forecaster
+    container_name: erp_forecaster
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - DB_HOST=postgres
+      - DB_NAME=erp_overlay
+      - DB_USER=erp_user
+      - DB_PASSWORD=erp_password
+    command: python run_forecasts.py
+    volumes:
+      - ./data:/app/data
+    networks:
+      - erp_network

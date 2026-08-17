@@ -1,0 +1,143 @@
+[2026-06-30T19:48:56.829+0000] {manager.py:470} INFO - Processing files using up to 2 processes at a time 
+[2026-06-30T19:48:56.833+0000] {manager.py:471} INFO - Process each file at most once every 30 seconds
+[2026-06-30T19:48:56.835+0000] {manager.py:472} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-06-30T19:48:56.838+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-06-30T19:48:56.885+0000] {manager.py:740} INFO - There are 2 files in /opt/airflow/dags
+[2026-06-30T19:48:57.508+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                           PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  ----------
+/opt/airflow/dags/erp_extraction_dag.py             167  0.27s             0           0
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py    164  0.41s             0           0
+================================================================================
+[2026-06-30T19:49:27.947+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  1.54s           2026-06-30T19:48:58
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  1.35s           2026-06-30T19:48:58
+================================================================================
+[2026-06-30T19:49:58.548+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.69s           2026-06-30T19:49:29
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.65s           2026-06-30T19:49:29
+================================================================================
+[2026-06-30T19:50:28.671+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.46s           2026-06-30T19:50:00
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.40s           2026-06-30T19:50:00
+================================================================================
+[2026-06-30T19:50:59.245+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.26s           2026-06-30T19:50:30
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.25s           2026-06-30T19:50:30
+================================================================================
+[2026-06-30T19:51:29.543+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.23s           2026-06-30T19:51:01
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.21s           2026-06-30T19:51:01
+================================================================================
+[2026-06-30T19:51:59.787+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.93s           2026-06-30T19:51:32
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.91s           2026-06-30T19:51:32
+================================================================================
+[2026-06-30T19:52:30.657+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.61s           2026-06-30T19:52:03
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.60s           2026-06-30T19:52:03
+================================================================================
+[2026-06-30T19:53:00.681+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.57s           2026-06-30T19:52:34
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.56s           2026-06-30T19:52:34
+================================================================================
+[2026-06-30T19:53:31.366+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.34s           2026-06-30T19:53:05
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.31s           2026-06-30T19:53:05
+================================================================================
+[2026-06-30T19:53:57.022+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-06-30T19:53:57.073+0000] {manager.py:740} INFO - There are 2 files in /opt/airflow/dags
+[2026-06-30T19:54:02.139+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.40s           2026-06-30T19:53:35
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.37s           2026-06-30T19:53:35
+================================================================================
+[2026-06-30T19:54:32.794+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.41s           2026-06-30T19:54:06
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.40s           2026-06-30T19:54:06
+================================================================================
+[2026-06-30T19:55:03.518+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.38s           2026-06-30T19:54:37
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.37s           2026-06-30T19:54:37
+================================================================================
+[2026-06-30T19:55:33.817+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.31s           2026-06-30T19:55:07
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.28s           2026-06-30T19:55:07
+================================================================================
+[2026-06-30T19:56:04.701+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                         PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/erp_extraction_dag.py                                    1           0  0.38s           2026-06-30T19:55:38
+/opt/airflow/dags/erp_weekly_full_refresh_dag.py                           1           0  0.38s           2026-06-30T19:55:38
+================================================================================
+[2026-06-30T19:56:25.016+0000] {manager.py:452} INFO - Exiting gracefully upon receiving signal 15

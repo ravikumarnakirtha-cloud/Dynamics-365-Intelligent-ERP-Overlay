@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>D365 ERP Overlay — Forecast Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--accent:#22c55e;--danger:#ef4444;--warn:#f59e0b;--text:#e6edf3;--muted:#8b949e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+  header{background:var(--card);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;gap:12px}
+  header .logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#000}
+  header h1{font-size:1.2rem;font-weight:600}
+  header .badge{margin-left:auto;background:#1f6feb33;color:#58a6ff;border:1px solid #1f6feb55;padding:4px 12px;border-radius:20px;font-size:.8rem}
+  .container{padding:24px 32px;max-width:1400px;margin:0 auto}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+  .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .kpi-card .label{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  .kpi-card .value{font-size:1.8rem;font-weight:700}
+  .kpi-card.danger .value{color:var(--danger)}
+  .kpi-card.warn .value{color:var(--warn)}
+  .kpi-card.ok .value{color:var(--accent)}
+  .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .card h3{font-size:.95rem;font-weight:600;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .alerts-list{display:flex;flex-direction:column;gap:8px}
+  .alert{padding:12px 16px;border-radius:8px;border-left:4px solid}
+  .alert.danger{background:#ef444415;border-color:var(--danger)}
+  .alert.warning{background:#f59e0b15;border-color:var(--warn)}
+  .alert .name{font-weight:600;font-size:.9rem}
+  .alert .detail{color:var(--muted);font-size:.8rem;margin-top:2px}
+  .forecast-section{margin-top:8px}
+  .fc-controls{display:flex;gap:12px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+  .fc-controls input,.fc-controls select{background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.9rem}
+  .fc-controls button{background:var(--accent);color:#000;border:none;padding:8px 18px;border-radius:8px;font-weight:600;cursor:pointer}
+  .status{color:var(--muted);font-size:.85rem;padding:4px 0}
+  canvas{max-height:280px}
+  @media(max-width:768px){.charts-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">📊</div>
+  <h1>D365 ERP Overlay — Predictive Inventory Forecast</h1>
+  <div class="badge">Week 7</div>
+</header>
+<div class="container">
+
+  <div class="kpi-grid" id="kpis">
+    <div class="kpi-card"><div class="label">Total Products</div><div class="value" id="total-prods">…</div></div>
+    <div class="kpi-card danger"><div class="label">Critical Stock</div><div class="value" id="critical">…</div></div>
+    <div class="kpi-card warn"><div class="label">Low Stock</div><div class="value" id="low">…</div></div>
+    <div class="kpi-card ok"><div class="label">Revenue YTD</div><div class="value" id="revenue">…</div></div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h3>📦 Inventory Alerts</h3>
+      <div class="alerts-list" id="alerts">Loading…</div>
+    </div>
+    <div class="card">
+      <h3>📈 Stock Health Distribution</h3>
+      <canvas id="healthChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card forecast-section">
+    <h3>🔮 6-Month Demand Forecast</h3>
+    <div class="fc-controls">
+      <input id="productInput" placeholder="Product ID (e.g. PROD-0001)" style="width:220px"/>
+      <button onclick="loadForecast()">Load Forecast</button>
+      <span class="status" id="fc-status"></span>
+    </div>
+    <canvas id="forecastChart"></canvas>
+  </div>
+
+</div>
+
+<script>
+const API = "";
+let healthChart, forecastChart;
+
+async function fetchJSON(url) {
+  const r = await fetch(API + url);
+  return r.json();
+}
+
+async function loadKPIs() {
+  const d = await fetchJSON("/api/v1/kpis");
+  document.getElementById("total-prods").textContent = (d.total_products || 0).toLocaleString();
+  document.getElementById("critical").textContent    = (d.critical_stock || 0).toLocaleString();
+  document.getElementById("low").textContent         = (d.low_stock || 0).toLocaleString();
+  document.getElementById("revenue").textContent     = "$" + ((d.total_revenue_ytd||0)/1000).toFixed(0) + "K";
+
+  const ctx = document.getElementById("healthChart").getContext("2d");
+  if (healthChart) healthChart.destroy();
+  healthChart = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: ["OK", "Low", "Critical"],
+      datasets: [{
+        data: [d.healthy_stock||33, d.low_stock||12, d.critical_stock||5],
+        backgroundColor: ["#22c55e","#f59e0b","#ef4444"],
+        borderWidth: 0,
+      }]
+    },
+    options: {plugins:{legend:{position:"bottom",labels:{color:"#8b949e"}}}}
+  });
+}
+
+async function loadAlerts() {
+  const d = await fetchJSON("/api/v1/inventory/alerts");
+  const el = document.getElementById("alerts");
+  if (!d.alerts || d.alerts.length === 0) { el.textContent = "No alerts"; return; }
+  el.innerHTML = d.alerts.slice(0, 6).map(a =>
+    `<div class="alert ${a.level}">
+      <div class="name">${a.name || a.product_id}</div>
+      <div class="detail">${a.qty} units on hand · reorder at ${a.reorder} · ${a.weeks_cover}w cover</div>
+    </div>`
+  ).join("");
+}
+
+async function loadForecast() {
+  const pid = document.getElementById("productInput").value.trim();
+  if (!pid) { document.getElementById("fc-status").textContent = "Enter a product ID"; return; }
+  document.getElementById("fc-status").textContent = "Loading…";
+  try {
+    const d = await fetchJSON(`/api/v1/forecast/${encodeURIComponent(pid)}?horizon=6`);
+    const labels  = d.forecasts.map(f => f.period);
+    const units   = d.forecasts.map(f => f.units);
+    const lower   = d.forecasts.map(f => f.lower_bound);
+    const upper   = d.forecasts.map(f => f.upper_bound);
+
+    const ctx = document.getElementById("forecastChart").getContext("2d");
+    if (forecastChart) forecastChart.destroy();
+    forecastChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          { label: "Forecast Units", data: units, borderColor: "#22c55e", backgroundColor: "#22c55e22", fill: false, tension: 0.3, borderWidth: 2.5 },
+          { label: "Upper 95%",     data: upper, borderColor: "#22c55e55", backgroundColor: "#22c55e11", borderDash: [5,3], fill: "+1", tension: 0.3 },
+          { label: "Lower 95%",     data: lower, borderColor: "#22c55e55", backgroundColor: "#22c55e11", borderDash: [5,3], fill: "-1", tension: 0.3 },
+        ]
+      },
+      options: {
+        scales: {
+          x: { ticks: { color: "#8b949e" }, grid: { color: "#30363d" } },
+          y: { ticks: { color: "#8b949e" }, grid: { color: "#30363d" } }
+        },
+        plugins: { legend: { labels: { color: "#e6edf3" } } }
+      }
+    });
+    document.getElementById("fc-status").textContent = `Model: ${d.model} · ${d.horizon} months`;
+  } catch {
+    document.getElementById("fc-status").textContent = "No forecast data for this product. Run the pipeline first.";
+  }
+}
+
+loadKPIs();
+loadAlerts();
+</script>
+</body>
+</html>

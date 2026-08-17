@@ -1,0 +1,109 @@
+[2026-06-30T19:48:57.234+0000] {processor.py:161} INFO - Started process (PID=164) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:48:57.256+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:48:57.271+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:57.269+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:48:57.468+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:48:58.246+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:58.244+0000] {override.py:1829} INFO - Created Permission View: can edit on DAG:erp_weekly_full_refresh
+[2026-06-30T19:48:58.270+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:58.269+0000] {override.py:1829} INFO - Created Permission View: can read on DAG:erp_weekly_full_refresh
+[2026-06-30T19:48:58.301+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:58.301+0000] {override.py:1829} INFO - Created Permission View: can delete on DAG:erp_weekly_full_refresh
+[2026-06-30T19:48:58.303+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:58.303+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:48:58.332+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:58.332+0000] {dag.py:3118} INFO - Creating ORM DAG for erp_weekly_full_refresh
+[2026-06-30T19:48:58.358+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:48:58.357+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:48:58.414+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 1.242 seconds
+[2026-06-30T19:49:29.069+0000] {processor.py:161} INFO - Started process (PID=187) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:49:29.194+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:49:29.294+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:49:29.290+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:49:29.415+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:49:29.509+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:49:29.508+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:49:29.577+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:49:29.577+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:49:29.632+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.605 seconds
+[2026-06-30T19:49:59.992+0000] {processor.py:161} INFO - Started process (PID=197) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:49:59.993+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:49:59.998+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:49:59.997+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:50:00.051+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:50:00.145+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:50:00.145+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:50:00.225+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:50:00.224+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:50:00.303+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.332 seconds
+[2026-06-30T19:50:30.736+0000] {processor.py:161} INFO - Started process (PID=207) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:50:30.738+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:50:30.741+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:50:30.741+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:50:30.780+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:50:30.843+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:50:30.842+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:50:30.890+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:50:30.890+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:50:30.931+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.205 seconds
+[2026-06-30T19:51:01.320+0000] {processor.py:161} INFO - Started process (PID=217) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:51:01.324+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:51:01.328+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:51:01.327+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:51:01.368+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:51:01.398+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:51:01.397+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:51:01.439+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:51:01.439+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:51:01.479+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.172 seconds
+[2026-06-30T19:51:31.621+0000] {processor.py:161} INFO - Started process (PID=227) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:51:31.624+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:51:31.630+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:51:31.629+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:51:31.673+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:51:32.396+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:51:32.396+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:51:32.434+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:51:32.433+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:51:32.470+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.859 seconds
+[2026-06-30T19:52:02.871+0000] {processor.py:161} INFO - Started process (PID=237) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:52:02.873+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:52:02.877+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:52:02.876+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:52:02.924+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:52:03.003+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:52:03.003+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:52:03.331+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:52:03.331+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:52:03.379+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.523 seconds
+[2026-06-30T19:52:33.747+0000] {processor.py:161} INFO - Started process (PID=247) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:52:33.750+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:52:33.754+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:52:33.753+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:52:33.800+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:52:34.137+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:52:34.137+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:52:34.176+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:52:34.176+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:52:34.214+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.491 seconds
+[2026-06-30T19:53:04.822+0000] {processor.py:161} INFO - Started process (PID=257) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:53:04.825+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:53:04.831+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:53:04.830+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:53:04.893+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:53:04.969+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:53:04.968+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:53:05.012+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:53:05.012+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:53:05.053+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.249 seconds
+[2026-06-30T19:53:35.535+0000] {processor.py:161} INFO - Started process (PID=267) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:53:35.539+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:53:35.546+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:53:35.544+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:53:35.648+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:53:35.732+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:53:35.732+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:53:35.787+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:53:35.787+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:53:35.827+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.312 seconds
+[2026-06-30T19:54:06.253+0000] {processor.py:161} INFO - Started process (PID=277) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:54:06.256+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:54:06.262+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:54:06.261+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:54:06.314+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:54:06.447+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:54:06.447+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:54:06.503+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:54:06.502+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:54:06.566+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.331 seconds
+[2026-06-30T19:54:36.906+0000] {processor.py:161} INFO - Started process (PID=287) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:54:36.908+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:54:36.913+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:54:36.912+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:54:36.973+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:54:37.065+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:54:37.064+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:54:37.139+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:54:37.139+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:54:37.201+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.312 seconds
+[2026-06-30T19:55:07.606+0000] {processor.py:161} INFO - Started process (PID=308) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:55:07.610+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:55:07.615+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:55:07.614+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:55:07.679+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:55:07.763+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:55:07.763+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:55:07.806+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:55:07.806+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:55:07.844+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.251 seconds
+[2026-06-30T19:55:38.175+0000] {processor.py:161} INFO - Started process (PID=318) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:55:38.178+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:55:38.183+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:55:38.182+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:55:38.251+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:55:38.332+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:55:38.332+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:55:38.406+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:55:38.406+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:55:38.462+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.306 seconds
+[2026-06-30T19:56:08.799+0000] {processor.py:161} INFO - Started process (PID=328) to work on /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:56:08.803+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/erp_weekly_full_refresh_dag.py for tasks to queue
+[2026-06-30T19:56:08.807+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:56:08.806+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:56:08.855+0000] {processor.py:840} INFO - DAG(s) 'erp_weekly_full_refresh' retrieved from /opt/airflow/dags/erp_weekly_full_refresh_dag.py
+[2026-06-30T19:56:08.952+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:56:08.952+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-06-30T19:56:08.999+0000] {logging_mixin.py:188} INFO - [2026-06-30T19:56:08.998+0000] {dag.py:3954} INFO - Setting next_dagrun for erp_weekly_full_refresh to 2026-07-05 01:00:00+00:00, run_after=2026-07-12 01:00:00+00:00
+[2026-06-30T19:56:09.045+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/erp_weekly_full_refresh_dag.py took 0.259 seconds
